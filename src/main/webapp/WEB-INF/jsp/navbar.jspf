@@ -1,0 +1,63 @@
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<header class="topbar">
+    <div class="topbar-inner">
+        <a class="brand" href="<c:url value='/'/>">
+            <span>Car Booking</span>
+            <span class="brand-tag">CAR RENTAL</span>
+        </a>
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a class="nav-link" href="<c:url value='/'/>">Trang chủ</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="<c:url value='/vehicles'/>">Thuê xe</a>
+                <div class="dropdown-panel">
+                    <a class="dropdown-link" href="<c:url value='/vehicles'/>?category=SEDAN&minSeats=4">Xe 4 chỗ</a>
+                    <a class="dropdown-link" href="<c:url value='/vehicles'/>?category=SUV&minSeats=5">Xe 7 chỗ</a>
+                    <a class="dropdown-link" href="<c:url value='/vehicles'/>?category=MPV&minSeats=8">Xe 16 chỗ</a>
+                    <a class="dropdown-link" href="<c:url value='/vehicles'/>?category=MPV&minSeats=12">Xe 29 chỗ</a>
+                    <a class="dropdown-link" href="<c:url value='/vehicles'/>?category=MPV&minSeats=15">Xe 45 chỗ</a>
+                    <a class="dropdown-link" href="<c:url value='/vehicles'/>?category=HATCHBACK">Xe nhỏ / Giường nằm</a>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="<c:url value='/quote'/>">Xem giá</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="<c:url value='/bookings/lookup'/>">Tra cứu đơn</a>
+            </li>
+            <c:choose>
+                <c:when test="${empty sessionScope.loggedInUser}">
+                    <li class="nav-item">
+                        <a class="nav-link" href="<c:url value='/login'/>">Đăng nhập</a>
+                    </li>
+                </c:when>
+                <c:when test="${sessionScope.loggedInUser.role == 'CUSTOMER'}">
+                    <li class="nav-item" style="display:flex; align-items:center; gap:6px;">
+                        <a class="nav-link" href="<c:url value='/my-bookings'/>" title="Đơn hàng của tôi">&#128100; <c:out value="${sessionScope.loggedInUser.fullName}"/></a>
+                        <form action="<c:url value='/logout'/>" method="post" style="display:inline;">
+                            <button type="submit" class="btn-dark" style="padding:7px 11px; font-size:0.8rem;">Đăng xuất</button>
+                        </form>
+                    </li>
+                </c:when>
+                <c:when test="${sessionScope.loggedInUser.role == 'STAFF'}">
+                    <li class="nav-item" style="display:flex; align-items:center; gap:6px;">
+                        <a class="nav-link" href="<c:url value='/staff'/>">Trang tài xế</a>
+                        <form action="<c:url value='/logout'/>" method="post" style="display:inline;">
+                            <button type="submit" class="btn-dark" style="padding:7px 11px; font-size:0.8rem;">Đăng xuất</button>
+                        </form>
+                    </li>
+                </c:when>
+                <c:otherwise>
+                    <li class="nav-item" style="display:flex; align-items:center; gap:6px;">
+                        <a class="nav-link" href="<c:url value='/admin'/>">Quản trị</a>
+                        <form action="<c:url value='/logout'/>" method="post" style="display:inline;">
+                            <button type="submit" class="btn-dark" style="padding:7px 11px; font-size:0.8rem;">Đăng xuất</button>
+                        </form>
+                    </li>
+                </c:otherwise>
+            </c:choose>
+        </ul>
+    </div>
+</header>
