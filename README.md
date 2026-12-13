@@ -15,7 +15,7 @@ Mở file cấu hình ứng dụng`src/main/resources/application.properties`và
 spring.datasource.url=jdbc:mysql://localhost:3306/car_rental_db?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=Asia/Ho_Chi_Minh&allowPublicKeyRetrieval=true
 spring.datasource.username=root
 spring.datasource.password=YOUR_MYSQL_PASSWORD
-
+```
 ## 3. Khởi tạo database 
 Mở file sql trong`src/main/resources/schema-and-seed.sql` copy và chạy trong MySQL
 
